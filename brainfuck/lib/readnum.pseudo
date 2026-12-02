@@ -1,0 +1,41 @@
+// REQS
+// start and end with pointer on cell 0
+// cells 1+2 = 0
+// results in n living in cell0
+// does not touch cells >3, assumed that they are program data
+
+// TAPE
+// 0        1       2       3       4...
+// n        temp    c       [...data...]
+
+cell0 = n           // number being constructed
+cell1 = temp
+cell2 = c           // latest character read
+
+n = 0
+c = getchar() - 10     // newline is 10 ascii
+
+while c != 0:
+    c = c - 38          // ascii digits start at 48, we already subtracted 10
+    
+    // this is all a very brainfucky way to write n = n*10 + int(c)
+
+    // n = n * 10 lmfao this is so funny
+    temp = 0
+    while n != 0:
+        n = n - 1
+        temp = temp + 10
+
+    // n = temp
+    while temp != 0:
+        temp = temp - 1
+        n = n + 1
+
+    // n = n + c (c -> n)
+    while c != 0:
+        c = c - 1
+        n = n + 1
+
+    c = getchar() - 10  // the thing before a loop reloops idk what its called
+
+// so basically, n is what is being constructed, we read one char at a time, so thats why you only have to *10 once per digit, then we can add c (the new character)
