@@ -1,0 +1,45 @@
+// okay so
+// TAPE
+// 0        1       2       3       4...
+// n        temp    c       [...data...]
+
+
+// we basically walk 3*number steps, *3 because a slot has 3 values(therefore cells)
+// slot:  [ carrier | count | marker ]
+//          3         4       5
+// carrier is counting the steps left
+// count is the actual count of whatever step that is
+// marker is a breadcrumb, we keep going back until a marker is 0, then we are back at cell 0
+// KEEP C2 CLEAN BTW OR ELSE WALK BACK BREADCRUMBS FAIL
+// angle of attack:
+
+{readnum.bf}            // read and put into c0
+// this should be on c0
+while cell != 0:
+    while cell != 0:
+        cell--
+        cell[p+3]++
+    
+    cell >>>                // to c3
+    moving:                 // walk starts on c3
+    while carrier != 0
+        cell[p+2] = 1       // breadcrumb
+        while carrier != 0:
+            carrier--
+            (carrier>>>)++  // add to the next carrier, come back
+        (carrier>>>)--      // the original -1 on each step
+        pointer+= 3         // make sure u dont overshoot by 1
+
+    cell[p+1]++             // actual increment
+
+    // ideally our pointer should always be on a carrier, so marker is actually p+2
+    // walk back to c3, clean up breadcrumbs
+    while cell[p-1] != 0:        // cell to left
+        cell[p-1] = 0
+        p -= 3
+
+    // now on c3
+    p -= 3 // back to c0 for readnum
+    {readnum.bf}
+
+// now we have all of the numbers counted up

@@ -1,4 +1,4 @@
-assume we start at c0
+assume we start at c0, read ends up in c0 too
 [-]                 set c0 to 0
 >>,                 move to c2 read into buffer
 ----- -----         newline test
