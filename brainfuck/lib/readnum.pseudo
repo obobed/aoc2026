@@ -16,7 +16,8 @@ n = 0
 c = getchar() - 10     // newline is 10 ascii
 
 while c != 0:
-    c = c - 38          // ascii digits start at 48, we already subtracted 10
+    // c = c - 38         ascii digits start at 48, we already subtracted 10
+    
     
     // this is all a very brainfucky way to write n = n*10 + int(c)
 
